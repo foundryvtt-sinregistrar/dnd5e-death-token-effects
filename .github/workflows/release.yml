@@ -4,12 +4,18 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: Published version tag to verify (for example, v1.14.7)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.release-tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: refs/tags/${{ inputs.release-tag || github.ref_name }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -38,12 +46,12 @@ jobs:
           npm run test:banner
       - name: Verify tag matches manifest version
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ inputs.release-tag || github.ref_name }}
         run: |
           VERSION="$(node -p 'require("./module.json").version')"
           test "$RELEASE_TAG" = "v$VERSION"
       - name: Build release assets from tagged commit
-        run: python -B dev-tools/buildScripts/build_release.py --dist dist --ref "$GITHUB_SHA" --release-tag "${{ github.ref_name }}" --allow-dirty
+        run: python -B dev-tools/buildScripts/build_release.py --dist dist --ref HEAD --release-tag "${{ inputs.release-tag || github.ref_name }}" --allow-dirty
       - name: Render release banner
         run: python -B dev-tools/buildScripts/generate_foundry_banner.py --manifest module.json --output-dir dist
       - name: Refresh Foundry package description
@@ -52,16 +60,72 @@ jobs:
         run: python -B dev-tools/buildScripts/generate_release_notes.py --manifest module.json --output dist/release-notes.md
       - name: Verify release checksums
         run: (cd dist && sha256sum --check SHA256SUMS.txt)
-      - name: Create draft GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          draft: true
-          generate_release_notes: true
-          body_path: dist/release-notes.md
-          fail_on_unmatched_files: true
-          files: |
-            dist/*.zip
-            dist/module.json
-            dist/SHA256SUMS.txt
-            dist/*-banner.webp
-            dist/banner-death-token-effects.webp
+      - name: Prepare or verify GitHub release assets
+        shell: python
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release-tag || github.ref_name }}
+          VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+
+          tag = os.environ["RELEASE_TAG"]
+          verify_only = os.environ.get("VERIFY_ONLY") == "true"
+          version = tag.removeprefix("v")
+          checksums = Path("dist/SHA256SUMS.txt")
+          paths = [
+              checksums.parent / line.split(maxsplit=1)[1]
+              for line in checksums.read_text(encoding="ascii").splitlines()
+          ]
+          paths.append(checksums)
+          paths.extend([Path(f"dist/dnd5e-death-token-effects-{version}-banner.webp"), Path("dist/banner-death-token-effects.webp")])
+          digests = {}
+          for path in paths:
+              with path.open("rb") as stream:
+                  digests[path.name] = "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest()
+
+          # Re-read release state after each write, even if GitHub reported an error.
+          for delay in (1, 2, 4, 8, 0):
+              result = subprocess.run(
+                  ["gh", "release", "view", tag, "--json", "isDraft,assets"],
+                  capture_output=True, text=True,
+              )
+              if result.returncode == 0:
+                  release = json.loads(result.stdout)
+                  if verify_only and release["isDraft"]:
+                      raise SystemExit(f"Release {tag} must be published before verification")
+                  uploaded = {
+                      asset["name"]: asset.get("digest")
+                      for asset in release["assets"] if asset["state"] == "uploaded"
+                  }
+                  missing = [str(path) for path in paths if path.name not in uploaded]
+                  mismatched = [
+                      name for name, digest in digests.items() if name in uploaded and uploaded[name] != digest
+                  ]
+                  if mismatched:
+                      raise SystemExit(f"SHA-256 mismatch for {tag}: {', '.join(mismatched)}")
+                  if not missing:
+                      print(f"OK: all {len(paths)} assets of {tag} match the validated build (SHA-256)")
+                      break
+                  if not release["isDraft"]:
+                      raise SystemExit(f"Published release {tag} is missing: {', '.join(missing)}")
+                  if delay:
+                      subprocess.run(["gh", "release", "upload", tag, *missing])
+              elif result.stderr.strip() == "release not found" and not verify_only:
+                  if delay:
+                      subprocess.run(
+                          ["gh", "release", "create", tag, "--verify-tag", "--draft", "--generate-notes", "--notes-file", "dist/release-notes.md"]
+                      )
+              else:
+                  print(result.stderr.strip(), flush=True)
+
+              if delay:
+                  time.sleep(delay)
+          else:
+              raise SystemExit(f"Could not verify release assets for {tag} after retries")
