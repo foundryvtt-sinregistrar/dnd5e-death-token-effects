@@ -84,7 +84,11 @@ jobs:
               for line in checksums.read_text(encoding="ascii").splitlines()
           ]
           paths.append(checksums)
-          paths.extend([Path(f"dist/dnd5e-death-token-effects-{version}-banner.webp"), Path("dist/banner-death-token-effects.webp")])
+          paths.extend([
+              Path("dist/module.json"),
+              Path(f"dist/dnd5e-death-token-effects-{version}-banner.webp"),
+              Path("dist/banner-death-token-effects.webp"),
+          ])
           digests = {}
           for path in paths:
               with path.open("rb") as stream:
