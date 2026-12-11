@@ -3,133 +3,66 @@
 **Español** | [English](README.en.md)
 
 <p align="center">
-  <img src="https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest/download/banner-death-token-effects.webp" alt="D&amp;D5e Death Token Effects">
+  <img src="docs/foundry/assets/banner-death-token-effects-es.webp" alt="D&amp;D5e Death Token Effects">
 </p>
 
-![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
-![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
-
 [![Última versión](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-death-token-effects?label=versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest)
-[![Descargas de la última versión](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-death-token-effects/latest/total?label=descargas%20%C3%BAltima%20versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest)
+[![Descargas totales](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-death-token-effects/total?label=descargas%20totales)](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases)
 
-[![Downloads Total](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-death-token-effects/total?label=descargas%20totales)](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases)
+Módulo de Foundry VTT para dnd5e. Muestra un icono y un borde en el token según los fallos de salvación de muerte. Puede aplicar **Muerto** y retirar **Ensangrentado** automáticamente.
 
-Módulo para **Foundry VTT 14** y el sistema **D&D5e**.
+## Compatibilidad
 
-Muestra el icono de muerte de D&D5e sobre el token cuando un actor está a **0 HP** y tiene fallos de salvación de muerte. También puede aplicar automáticamente el estado **Dead / Muerto** al llegar a 3 fallos y quitar **Bloodied / Ensangrentado** si existe.
+Versiones mínimas y verificadas declaradas para el módulo **1.14.8**.
 
-> English documentation: see **README.en.md**.
+| Componente | Versión mínima | Versión verificada |
+| --- | --- | --- |
+| Foundry VTT | 14.367 | 14.371 |
+| dnd5e | 6.0.3 | 6.1.2 |
 
----
+La prueba con Foundry VTT **14.371** y dnd5e **6.1.2** utilizó el ZIP **1.14.7**. Comprobó que el indicador aparece y se retira al curar tokens vinculados y no vinculados. [Informe de QA](https://github.com/foundryvtt-sinregistrar/dnd5e-compatibility-checker/blob/main/reports/qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados)
 
-## Estado
+## Instalación
 
-| Elemento | Versión |
-|---|---|
-| Foundry VTT mínimo | `14.367` |
-| Foundry VTT verificado | `14.371` |
-| Sistema | `dnd5e` |
-| D&D 5e mínimo | `6.0.3` |
-| D&D 5e verificado | `6.1.2` |
-| Versión del módulo | `1.14.8` |
+1. En el navegador de complementos de Foundry, selecciona **Instalar módulo**.
+2. Pega esta URL en el campo del manifiesto e instala el módulo.
 
-[Informe de QA con tokens vinculados y no vinculados](https://github.com/foundryvtt-sinregistrar/dnd5e-compatibility-checker/blob/main/reports/qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados).
+   ```text
+   https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest/download/module.json
+   ```
 
----
-
-## Desarrollo: criterio de versionado
-
-Este módulo usa el segundo número de la versión como referencia a la versión mayor de **Foundry VTT** compatible.
-
-```text
-1.14.0
-│ │  └─ Parche / revisión del módulo
-│ └──── Versión mayor de Foundry VTT objetivo: v14
-└────── Versión mayor interna del módulo
-```
-
-| Versión | Significado |
-|---|---|
-| `1.14.0` | Primera versión pública para Foundry VTT v14 |
-| `1.14.1` | Corrección o mejora menor para Foundry VTT v14 |
-| `1.15.0` | Versión adaptada/verificada para Foundry VTT v15 |
-| `2.14.0` | Cambio mayor interno manteniendo objetivo Foundry VTT v14 |
-
----
+Para instalarlo manualmente, descarga el ZIP de la [última versión](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest) y extráelo en `Data/modules/dnd5e-death-token-effects/` dentro del directorio de datos de Foundry. Comprueba que `module.json` esté directamente en esa carpeta y reinicia Foundry.
 
 ## Activación y uso
 
-```text
-HP > 0
-  → quita el icono superpuesto y el recuadro rojo
+1. Abre un mundo de dnd5e y activa **D&D5e Death Token Effects** en el gestor de módulos.
+2. Usa un token en la escena. El módulo actualiza el indicador cuando cambian los puntos de golpe (PG) o el número de fallos de salvación de muerte.
 
-HP <= 0 y 0 fallos
-  → no muestra icono por defecto
-  → opcionalmente puede mostrar un icono muy tenue
+| PG y fallos de salvación de muerte | Indicador del módulo | Estados del actor |
+| --- | --- | --- |
+| Más de 0 PG | Oculto | Retira **Muerto** si se habilita ese ajuste |
+| 0 PG o menos, 0 fallos | Icono al 12 % y borde (oculto por defecto) | Sin cambios de estado |
+| 0 PG o menos, 1 fallo | Icono al 25 % y borde | Sin cambios de estado |
+| 0 PG o menos, 2 fallos | Icono al 50 % y borde | Sin cambios de estado |
+| 0 PG o menos, 3 o más fallos | Icono al 80 % y borde | Aplica **Muerto** y retira **Ensangrentado**, según sus ajustes respectivos |
 
-HP <= 0 y 1 fallo de muerte
-  → muestra el icono con transparencia baja
+La tabla muestra las opacidades predeterminadas del icono. Al recuperar PG se retiran el icono y el borde. La retirada automática de **Muerto** está desactivada por defecto. Los cambios automáticos de estado se ejecutan desde el cliente del DJ.
 
-HP <= 0 y 2 fallos de muerte
-  → muestra el icono con transparencia media
-
-HP <= 0 y 3+ fallos de muerte
-  → muestra el icono con transparencia alta
-  → aplica el estado Dead / Muerto
-  → quita el estado Bloodied / Ensangrentado si existe
-```
----
-
-## Contenido incluido: vista previa
-
-| Estado | Captura |
-|---|---|
-| Sin heridas / toda la vida | ![Token sin heridas](docs/images/status-demo/01-full-hp.png) |
-| Malherido / mitad de vida | ![Token malherido](docs/images/status-demo/02-half-hp.png) |
-| Casi muerto / 1 HP | ![Token con 1 HP](docs/images/status-demo/03-one-hp.png) |
-| Moribundo / 0 HP | ![Token moribundo a 0 HP](docs/images/status-demo/04-zero-hp-dying.png) |
-| 1 fallo de muerte | ![Token con 1 fallo de muerte](docs/images/status-demo/05-death-save-failure-1.png) |
-| 2 fallos de muerte | ![Token con 2 fallos de muerte](docs/images/status-demo/06-death-save-failure-2.png) |
-| 3 fallos / muerto | ![Token muerto con 3 fallos](docs/images/status-demo/07-death-save-failure-3-dead.png) |
-
-
----
-
-## Contenido incluido: características visuales
-
-El módulo:
-
-- no sustituye la imagen original del token;
-- dibuja el icono encima del token;
-- mantiene el icono visualmente recto aunque el token esté rotado;
-- coloca el icono en la esquina inferior derecha;
-- aplica un margen interior de `3 px`;
-- limita el tamaño máximo del icono al `50%` del token;
-- añade un recuadro rojo alrededor de todo el token;
-- usa elementos no interactivos para no bloquear el doble click sobre el token.
-
----
+El icono se dibuja en la esquina inferior derecha, con un margen de 3 px y una orientación que compensa el giro del token. El icono y el borde se superponen a la imagen original y permiten seguir usando el doble clic sobre el token.
 
 ## Configuración
 
-Ve a:
+Como DJ, abre **Configurar ajustes → Ajustes de módulos → D&D5e Death Token Effects**.
 
-```text
-Configure Settings → Module Settings → D&D5e Death Token Effects
-```
-
-Opciones principales:
-
-| Opción | Recomendación |
-|---|---|
+| Ajuste | Valor predeterminado |
+| --- | --- |
 | **Imagen superpuesta** | `systems/dnd5e/icons/svg/statuses/dead.svg` |
 | **Color de la imagen superpuesta** | `#8B0000` |
 | **Transparencia con 1 fallo de muerte** | `0.25` |
 | **Transparencia con 2 fallos de muerte** | `0.50` |
 | **Transparencia con 3+ fallos de muerte** | `0.80` |
 | **Mostrar icono con 0 fallos** | Desactivado |
+| **Transparencia con 0 fallos** | `0.12` |
 | **Ajustar imagen superpuesta a la cuadrícula del token** | Activado |
 | **Tamaño del icono respecto al token** | `0.50` |
 | **Aplicar estado Muerto con 3+ fallos** | Activado |
@@ -137,133 +70,40 @@ Opciones principales:
 | **Aplicar Muerto como overlay de estado** | Desactivado |
 | **Quitar Muerto al recuperar HP** | Desactivado |
 
----
+El color de la imagen superpuesta se aplica al icono y al borde. La opacidad con cero fallos se usa al habilitar **Mostrar icono con 0 fallos**. El ajuste **Aplicar Muerto como overlay de estado** añade la superposición de estado de Foundry al aplicar **Muerto**. El indicador propio del módulo sigue la tabla de PG y fallos.
 
-## Desarrollo: rutas de D&D5e usadas
+## Capturas de pantalla
 
-```text
-system.attributes.hp.value
-system.attributes.death.failure
-```
+Secuencia desde los PG completos hasta el tercer fallo de salvación de muerte.
 
-Imagen por defecto:
-
-```text
-systems/dnd5e/icons/svg/statuses/dead.svg
-```
-
-Color por defecto:
-
-```text
-#8B0000
-```
-
----
-
-## 🚀 Instalación
-
-### Opción 1 — Manifest URL
-
-En Foundry:
-
-```text
-Add-on Modules → Install Module → Manifest URL
-```
-
-Pega:
-
-```text
-https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest/download/module.json
-```
-
-### Opción 2 — Instalación manual
-
-1. Descarga el ZIP de la versión publicada.
-2. Descomprime el archivo.
-3. Copia la carpeta `dnd5e-death-token-effects` dentro de:
-
-```text
-FoundryVTT/Data/modules/
-```
-
-En Docker/Windows puede ser algo parecido a:
-
-```text
-C:\docker\foundryvtt\foundryvtt-14\data\Data\modules\dnd5e-death-token-effects
-```
-
-4. Reinicia Foundry VTT.
-5. Entra en tu mundo.
-6. Activa el módulo desde `Manage Modules`.
-
----
-
-## Desarrollo: publicación
-
-Este proyecto incluye una infraestructura de publicación similar a la del otro módulo:
-
-- `dev-tools/buildScripts/build_release.py` genera el ZIP desde `git archive`.
-- `.gitattributes` controla qué entra en el ZIP mediante `export-ignore`.
-- `.github/workflows/release.yml` prepara un borrador al subir una etiqueta `v*`.
-- Se suben dos ZIPs: `dnd5e-death-token-effects-<version>.zip` y `dnd5e-death-token-effects.zip`.
-
-Flujo recomendado:
-
-```bash
-git status
-python dev-tools/buildScripts/build_release.py --allow-dirty
-
-### Para publicar una versión real
-git add .
-git commit -m "build(release): standardize validation and packaging"
-git tag -a v1.14.8 -m "Release v1.14.8"
-git push origin main
-git push origin v1.14.8
-```
-
-> La etiqueta debe coincidir exactamente con la versión de `module.json`: para esta versión, `v1.14.8`.
-
----
-
-## Desarrollo: estructura
-
-```text
-dnd5e-death-token-effects/
-├─ .github/
-│  └─ workflows/
-│     └─ release.yml
-├─ dev-tools/
-│  └─ buildScripts/
-│     └─ build_release.py
-├─ lang/
-│  ├─ en.json
-│  └─ es.json
-├─ scripts/
-│  └─ dnd5e-death-token-effects.js
-├─ CHANGELOG.md
-├─ DEVELOPER.md
-├─ LICENSE
-├─ README.en.md
-├─ README.md
-└─ module.json
-```
-
----
+| Estado | Captura |
+| --- | --- |
+| PG completos | ![Token sin heridas](docs/images/status-demo/01-full-hp.png) |
+| Mitad de PG | ![Token malherido](docs/images/status-demo/02-half-hp.png) |
+| 1 PG | ![Token con 1 HP](docs/images/status-demo/03-one-hp.png) |
+| 0 PG y ningún fallo | ![Token moribundo a 0 HP](docs/images/status-demo/04-zero-hp-dying.png) |
+| 1 fallo de salvación de muerte | ![Token con 1 fallo de muerte](docs/images/status-demo/05-death-save-failure-1.png) |
+| 2 fallos de salvación de muerte | ![Token con 2 fallos de muerte](docs/images/status-demo/06-death-save-failure-2.png) |
+| 3 fallos con el estado Muerto | ![Token muerto con 3 fallos](docs/images/status-demo/07-death-save-failure-3-dead.png) |
 
 ## Actualización
 
-Consulta **CHANGELOG.md**.
+Actualiza el módulo desde el navegador de complementos de Foundry. Consulta el [historial de cambios](CHANGELOG.md) para ver las correcciones y las versiones verificadas.
 
----
+## Limitaciones
+
+El indicador depende de los PG y de los fallos registrados por dnd5e. El sistema se encarga de las tiradas de salvación de muerte y de su resolución.
+
+## Soporte
+
+Comunica problemas en las [incidencias del módulo](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/issues). Incluye las versiones de Foundry VTT, dnd5e y el módulo, y especifica si el token está vinculado.
+
+## Desarrollo
+
+- [Documentación técnica y flujo de publicación](DEVELOPER.md).
+- [Criterio de versionado](CHANGELOG.md).
+- [Generación del banner de Foundry](docs/foundry/README.md).
 
 ## Licencia y créditos
 
-Este módulo se distribuye bajo la licencia indicada en **LICENSE**.
-
----
-
-## Soporte y contribuciones
-
-```text
-foundryvtt-sinregistrar
-```
+Módulo mantenido por `foundryvtt-sinregistrar`. [Licencia MIT](LICENSE)
