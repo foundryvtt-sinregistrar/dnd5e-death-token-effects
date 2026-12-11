@@ -3,13 +3,13 @@
 **Español** | [English](README.en.md)
 
 <p align="center">
-  <img src="docs/foundry/assets/banner-death-token-effects.webp" alt="D&amp;D5e Death Token Effects">
+  <img src="https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest/download/banner-death-token-effects.webp" alt="D&amp;D5e Death Token Effects">
 </p>
 
 ![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.370-blue)
+![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
 ![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.1-blue)
+![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
 
 [![Última versión](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-death-token-effects?label=versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest)
 [![Descargas de la última versión](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-death-token-effects/latest/total?label=descargas%20%C3%BAltima%20versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/latest)
@@ -29,9 +29,13 @@ Muestra el icono de muerte de D&D5e sobre el token cuando un actor está a **0 H
 | Elemento | Versión |
 |---|---|
 | Foundry VTT mínimo | `14.367` |
-| Foundry VTT verificado | `14.370` |
-| Sistema | `dnd5e` (`6.0.3` mínimo y verificado) |
-| Versión del módulo | `1.14.7` |
+| Foundry VTT verificado | `14.371` |
+| Sistema | `dnd5e` |
+| D&D 5e mínimo | `6.0.3` |
+| D&D 5e verificado | `6.1.2` |
+| Versión del módulo | `1.14.8` |
+
+[Informe de QA con tokens vinculados y no vinculados](https://github.com/foundryvtt-sinregistrar/dnd5e-compatibility-checker/blob/main/reports/qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados).
 
 ---
 
@@ -200,7 +204,7 @@ Este proyecto incluye una infraestructura de publicación similar a la del otro 
 
 - `dev-tools/buildScripts/build_release.py` genera el ZIP desde `git archive`.
 - `.gitattributes` controla qué entra en el ZIP mediante `export-ignore`.
-- `.github/workflows/release.yml` crea una versión preliminar al subir un tag `v*`.
+- `.github/workflows/release.yml` prepara un borrador al subir una etiqueta `v*`.
 - Se suben dos ZIPs: `dnd5e-death-token-effects-<version>.zip` y `dnd5e-death-token-effects.zip`.
 
 Flujo recomendado:
@@ -212,12 +216,12 @@ python dev-tools/buildScripts/build_release.py --allow-dirty
 ### Para publicar una versión real
 git add .
 git commit -m "build(release): standardize validation and packaging"
-git tag v1.14.7
+git tag -a v1.14.8 -m "Release v1.14.8"
 git push origin main
-git push origin v1.14.7
+git push origin v1.14.8
 ```
 
-> La etiqueta debe coincidir exactamente con la versión de `module.json`: para esta versión, `v1.14.7`.
+> La etiqueta debe coincidir exactamente con la versión de `module.json`: para esta versión, `v1.14.8`.
 
 ---
 

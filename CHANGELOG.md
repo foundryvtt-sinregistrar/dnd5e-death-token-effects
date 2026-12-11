@@ -13,6 +13,16 @@ The format is based on **Keep a Changelog**, and this project follows a custom v
 
 ## [Unreleased]
 
+## [1.14.8] - 2026-12-11
+
+### Changed
+
+- Record verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2. QA exercised the runtime from the v1.14.7 ZIP, which passed the death-save indicator and healing checks for linked and unlinked tokens. [QA report](https://github.com/foundryvtt-sinregistrar/dnd5e-compatibility-checker/blob/main/reports/qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados)
+
+### Fixed
+
+- Synchronize the module version and compatibility tables in both READMEs and use the latest release banner.
+
 ## [1.14.7] - 2026-11-27
 
 ### Fixed
@@ -110,7 +120,9 @@ The v1.14.6 tag is retained for traceability; its release workflow stopped befor
 
 ## Version Links
 
-[Unreleased]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/compare/v1.14.6...HEAD
+[Unreleased]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/compare/v1.14.8...HEAD
+[1.14.8]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.8
+[1.14.7]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.7
 [1.14.2]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.2
 [1.14.1]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.1
 [1.14.0]: https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.0
